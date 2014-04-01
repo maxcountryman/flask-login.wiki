@@ -50,7 +50,8 @@ def index():
             <h1>Hello {1}</h1>
             <p>{2}</p>
         '''.format(
-            ', '.join([str(m) for m in get_flashed_messages()]) or '',
+            # Flash message
+            ', '.join([ str(m) for m in get_flashed_messages() ]),
             current_user.get_id() or 'Guest',
             ('<a href="/logout">Logout</a>' if current_user.is_authenticated()
                 else '<a href="/login">Login</a>')
@@ -71,7 +72,7 @@ def login():
 
 @app.route('/login/check', methods=['post'])
 def login_check():
-    # validate username and password
+    # Validate username and password
     user = User.get(request.form['username'])
     if (user and user.password == request.form['password']):
         login_user(user)
@@ -80,7 +81,7 @@ def login_check():
     
     return redirect(url_for('index'))
 
-    
+
 @app.route('/logout')
 def logout():
     logout_user()
