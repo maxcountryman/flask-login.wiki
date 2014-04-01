@@ -9,7 +9,6 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 
 
-from flask.ext.login import UserMixin
 class UserNotFoundError(Exception):
     pass
 
