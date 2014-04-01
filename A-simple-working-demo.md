@@ -3,7 +3,9 @@ from flask import Flask, flash, redirect, url_for, request, get_flashed_messages
 from flask.ext.login import LoginManager, UserMixin, current_user, login_user, logout_user
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = '123456790'
+
+# use for encrypt session
+app.config['SECRET_KEY'] = 'SET T0 4NY SECRET KEY L1KE RAND0M H4SH'
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -13,6 +15,8 @@ class UserNotFoundError(Exception):
     pass
 
 
+# Simple user class base on UserMixin
+# http://flask-login.readthedocs.org/en/latest/_modules/flask/ext/login.html#UserMixin
 class User(UserMixin):
     '''Simple User class'''
     USERS = {
@@ -36,20 +40,21 @@ class User(UserMixin):
             return None
 
             
+# Flask-Login use this to reload the user object from the user ID stored in the session
 @login_manager.user_loader
-def load_user(userid):
-    return User.get(userid)
+def load_user(id):
+    return User.get(id)
 
 
 @app.route('/')
 def index():
     return (
         '''
-            <p>{0}</p>
             <h1>Hello {1}</h1>
+            <p style="color: #f00;">{0}</p>
             <p>{2}</p>
         '''.format(
-            # Flash message
+            # flash message
             ', '.join([ str(m) for m in get_flashed_messages() ]),
             current_user.get_id() or 'Guest',
             ('<a href="/logout">Logout</a>' if current_user.is_authenticated()
@@ -71,7 +76,7 @@ def login():
 
 @app.route('/login/check', methods=['post'])
 def login_check():
-    # Validate username and password
+    # validate username and password
     user = User.get(request.form['username'])
     if (user and user.password == request.form['password']):
         login_user(user)
