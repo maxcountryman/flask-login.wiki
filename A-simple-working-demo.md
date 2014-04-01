@@ -12,7 +12,7 @@
         pass
 
     class User(UserMixin):
-        '''Simple User class, UserMixin explain in User Class section'''
+        '''Simple User class'''
         USERS = {
             # username: password
             'john': 'love mary',
