@@ -1,4 +1,4 @@
-    from flask import *
+    from flask import Flask, flash, redirect, url_for, request, get_flashed_messages
     from flask.ext.login import LoginManager, UserMixin, current_user, login_user, logout_user
 
     app = Flask(__name__)
@@ -7,9 +7,11 @@
     login_manager = LoginManager()
     login_manager.init_app(app)
 
+
     from flask.ext.login import UserMixin
     class UserNotFoundError(Exception):
         pass
+
 
     class User(UserMixin):
         '''Simple User class'''
@@ -32,25 +34,28 @@
                 return self_class(id)
             except UserNotFoundError:
                 return None
-        
+
+                
     @login_manager.user_loader
     def load_user(userid):
         return User.get(userid)
+
 
     @app.route('/')
     def index():
         return (
             '''
                 <p>{0}</p>
-                <h1>Welcome {1}</h1>
-                {2}
+                <h1>Hello {1}</h1>
+                <p>{2}</p>
             '''.format(
-                get_flashed_messages() or '',
+                ', '.join([str(m) for m in get_flashed_messages()]) or '',
                 current_user.get_id() or 'Guest',
                 ('<a href="/logout">Logout</a>' if current_user.is_authenticated()
                     else '<a href="/login">Login</a>')
             )
         )
+
 
     @app.route('/login')
     def login():
@@ -61,6 +66,7 @@
                 <input type="submit">
             </form>
         '''
+
 
     @app.route('/login/check', methods=['post'])
     def login_check():
@@ -73,10 +79,12 @@
         
         return redirect(url_for('index'))
 
+        
     @app.route('/logout')
     def logout():
         logout_user()
         return redirect(url_for('index'))
+
 
     if __name__ == '__main__':
         app.run(debug = True)
