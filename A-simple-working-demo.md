@@ -1,3 +1,4 @@
+```python
     from flask import Flask, flash, redirect, url_for, request, get_flashed_messages
     from flask.ext.login import LoginManager, UserMixin, current_user, login_user, logout_user
 
@@ -88,3 +89,4 @@
 
     if __name__ == '__main__':
         app.run(debug = True)
+```
