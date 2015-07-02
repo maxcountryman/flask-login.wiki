@@ -26,7 +26,7 @@ class User(UserMixin):
     }
     
     def __init__(self, id):
-        if not id in self.USERS.keys():
+        if not id in self.USERS:
             raise UserNotFoundError()
         self.id = id
         self.password = self.USERS[id]
