@@ -57,7 +57,7 @@ def index():
             # flash message
             ', '.join([ str(m) for m in get_flashed_messages() ]),
             current_user.get_id() or 'Guest',
-            ('<a href="/logout">Logout</a>' if current_user.is_authenticated()
+            ('<a href="/logout">Logout</a>' if current_user.is_authenticated
                 else '<a href="/login">Login</a>')
         )
     )
